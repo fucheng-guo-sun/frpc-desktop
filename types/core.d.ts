@@ -1,36 +1,10 @@
-interface ApiResponse<T> {
-  bizCode: string;
-  data: T;
-  message: string;
-}
-
-type IpcRouter = {
-  path: string;
-  controller: string;
-};
-
-type Listener = {
-  channel: string;
-  listenerMethod: any;
-};
-
-enum IpcRouterKeys {
-  SERVER = "SERVER",
-  LOG = "LOG",
-  VERSION = "VERSION",
-  LAUNCH = "LAUNCH",
-  TUNNEL = "TUNNEL",
-  CLOUDFLARED = "CLOUDFLARED",
-  PROXY = "PROXY",
-  DISCOVERY = "DISCOVERY",
-  SYSTEM = "SYSTEM"
-}
-
-type IpcRouters = Record<
-  IpcRouterKeys,
-  {
-    [method: string]: IpcRouter;
+export declare global {
+  interface Window {
+    extended: {
+      rootPath: string;
+      dataDir: string;
+    };
   }
->;
+}
 
-type Listeners = Record<string, Listener>;
+export {};
