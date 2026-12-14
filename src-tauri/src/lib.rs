@@ -1,6 +1,7 @@
 pub mod commands;
 pub mod config_gen;
 pub mod db;
+pub mod diagnostics;
 pub mod discovery;
 pub mod downloader;
 pub mod models;
@@ -82,7 +83,7 @@ pub fn run() {
                 {
                     let app = window.app_handle();
                     let _ = app.set_dock_visibility(false);
-                    let _ = app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+                    let _ = app.set_activation_policy(tauri::Accessory);
                 }
             }
         })
@@ -136,7 +137,7 @@ pub fn run() {
             // Start background system usage poller
             SystemService::start_usage_poller(app.handle().clone());
 
-            // Build Tray: labels follow the language saved in the app config
+            // Build tray: labels follow the language saved in the app config
             let (language, lock_enabled, lock_on_startup) = {
                 let state = app.state::<AppState>();
                 let conn = state.db.conn();
@@ -308,7 +309,7 @@ pub fn run() {
                         let _ = app.handle().set_dock_visibility(false);
                         let _ = app
                             .handle()
-                            .set_activation_policy(tauri::ActivationPolicy::Accessory);
+                            .set_activation_policy(tauri::Accessory);
                     }
                 }
 
@@ -338,7 +339,6 @@ pub fn run() {
                     let _ = app.handle().set_dock_visibility(true);
                 }
                 let _ = window.show();
-                let _ = window.set_focus();
             }
 
             Ok(())
